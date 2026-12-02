@@ -117,6 +117,7 @@ npm run test:browser   # headless-Chrome smoke test with screenshots in tests/sc
 - **Music:** "Level 1" from [*5 Chiptunes (Action)*](https://opengameart.org/content/5-chiptunes-action) by **Juhani Junkala** (SubspaceAudio), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). It's converted to `music/level1.m4a`, and the composer's note is in `music/LICENSE-juhani-junkala.txt`. CC0 doesn't require credit, but it's given on the results screen anyway. To change or turn off the music, edit `music` in `js/config.js`.
 - **Ground-proximity warning voice:** spoken by the player's own browser (text-to-speech), so there's no recording to license.
 - Everything else (code, pixel art, sound effects) was made for this game.
+- **AI disclosure:** the game was built with the help of an AI assistant (Claude, by Anthropic), which wrote much of the code, pixel art and text under the author's direction. The science, the facts and the design decisions were reviewed by the author. The end screen also says this.
 
 ## About the facts
 
