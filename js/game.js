@@ -670,6 +670,33 @@
     ctx.restore();
   }
 
+  // ── Takeoff tips: one at a time, each fading in and out (the takeoff lasts about 9 s) ─
+  const TIPS = [
+    ["TAP, CLICK OR SPACE TO CLIMB", "Let go to sink."],
+    ["AVOID HIGH HUMIDITY REGIONS", "Fly above or below the icy bands: contrails made there warm the planet."],
+    ["DODGE STORMS, TURBULENCE & TRAFFIC", "Stay in the green cruise band to save fuel."],
+  ];
+  const TIP_SECONDS = 2.9, TIP_GAP = 0.5; // each tip's slot, and the faded-out pause at its end
+  let tipShown = -1, takeoffT0 = 0;
+  function showBriefing() {
+    const box = $("briefing");
+    if (S.state !== "takeoff") {
+      box.classList.add("hidden");
+      tipShown = -1;
+      return;
+    }
+    if (tipShown < 0) takeoffT0 = S.t;
+    const el = S.t - takeoffT0, i = Math.min(TIPS.length - 1, Math.floor(el / TIP_SECONDS));
+    if (i !== tipShown) {
+      tipShown = i;
+      $("briefing-step").textContent = `HOW TO FLY ${i + 1}/${TIPS.length}`;
+      $("briefing-title").textContent = TIPS[i][0];
+      $("briefing-sub").textContent = TIPS[i][1];
+    }
+    const last = i === TIPS.length - 1; // the last tip stays up until the countdown starts
+    box.classList.toggle("hidden", paused || el < 0.15 || (!last && el - i * TIP_SECONDS > TIP_SECONDS - TIP_GAP));
+  }
+
   // ── Loop ────────────────────────────────────────────────
   let musicSilenced = false;
   let last = performance.now();
@@ -677,7 +704,7 @@
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     $("btn-pause").classList.toggle("hidden", !pausable());
-    $("briefing").classList.toggle("hidden", S.state !== "takeoff" || paused);
+    showBriefing();
     if (paused && !pausable()) setPaused(false);
     if (S.gpws !== musicSilenced) Sound.silenceMusic((musicSilenced = S.gpws));
     if (!paused) {
