@@ -6,8 +6,8 @@ window.CONFIG = {
   // Text and links
   title: "Contrail Runner",
   tagline: "Dodge the storms, skip the ISSRs, keep the sky clear!",
-  learnMoreUrl: "https://github.com/", // ← your research page / lab site / repo
-  shareUrl: "", // leave empty to share the page's own URL
+  learnMoreUrl: "https://olikigotho.github.io", // ← your research page / lab site / repo
+  shareUrl: "https://contrailrunner.com", // the link in shared results; empty = the page's own URL
 
   // Flight
   flightLength: 6000, // cruise distance in world pixels (~130 s at base speed)
