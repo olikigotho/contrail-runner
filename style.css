@@ -644,6 +644,7 @@ body {
   color: #666;
 }
 .credit a { color: inherit; }
+.credit + .credit { margin-top: 2px; }
 
 .end-title {
   font-family: "Jersey 10", sans-serif;

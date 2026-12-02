@@ -280,7 +280,7 @@ async function main() {
     assert.equal(await evaluate("__game.S.endReason"), "ground");
     await waitFor("document.getElementById('end-screen').classList.contains('active')");
     assert.ok(await evaluate("document.getElementById('end-title').textContent.includes('GROUND')"));
-    assert.ok(await evaluate("document.querySelector('.credit').textContent.includes('Juhani Junkala')"), "music credit");
+    assert.ok(await evaluate("[...document.querySelectorAll('.credit')].some((p) => p.textContent.includes('Juhani Junkala'))"), "music credit");
     await evaluate("Hazards.hit = window.__hit");
 
     console.log("phone landscape layout");
