@@ -82,6 +82,7 @@ After changing `config.js`, run the tests (below). They check that every level c
 3. After a minute the game is live at `https://<your-username>.github.io/<repo-name>/`. Put that URL in `shareUrl` in `js/config.js` so the share text always links to it.
 4. In `index.html`, change `og:image` to the full address of `og-image.png` (e.g. `https://<your-username>.github.io/<repo-name>/og-image.png`). Link previews then show the title screen on social media and in chat apps.
 5. **Custom domain** (this repo uses `contrailrunner.com`): the `CNAME` file holds the domain. Point the domain's DNS at GitHub (four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` record for `www` → `<your-username>.github.io`), then in Settings → Pages enter the domain and tick **Enforce HTTPS** once it's offered.
+6. **Publishing updates:** browsers keep copies of the game's files for a while. When you push changes, raise the `?v=` number on the `style.css` and `js/*.js` links in `index.html` (e.g. `?v=3` → `?v=4`) so players get the new version straight away.
 
 **Share Result** on the end screen copies a short, spoiler-free summary: score, outcome, ISSRs dodged, warming, fuel, comfort and the link. On phones it opens the share sheet instead.
 

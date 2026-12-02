@@ -112,12 +112,23 @@
       music.volume = C.music.volume;
       music.preload = "auto";
     }
-    let fadeIv = 0, silenced = false, gamePaused = false;
+    // blocked: the browser hasn't let the music start yet. gestureBlocked: it was still blocked
+    // when the current click began, so that click is what starts it
+    let fadeIv = 0, silenced = false, gamePaused = false, blocked = !!music, gestureBlocked = false, onState = () => {};
     function syncMusic() {
       if (!music) return;
       music.muted = muted || silenced;
       if (gamePaused || document.hidden) music.pause();
-      else if (music.paused) music.play().catch(() => {}); // blocked autoplay or unsupported format: just no music
+      else if (music.paused)
+        music.play().then(
+          () => ((blocked = gestureBlocked = false), onState()),
+          () => ((blocked = true), (gestureBlocked = false), onState()), // blocked autoplay or unsupported format: just no music
+        );
+    }
+    function unlock() {
+      gestureBlocked = blocked;
+      ensure();
+      syncMusic();
     }
     function fadeMusicTo(vol) {
       if (!music) return;
@@ -130,7 +141,7 @@
       }, 75);
     }
     syncMusic();
-    for (const type of ["pointerdown", "keydown", "touchstart"]) addEventListener(type, syncMusic, { capture: true, passive: true });
+    for (const type of ["pointerdown", "keydown", "touchstart"]) addEventListener(type, unlock, { capture: true, passive: true });
     document.addEventListener("visibilitychange", syncMusic);
     return {
       ensure,
@@ -148,7 +159,13 @@
         if (music) music.muted = muted || silenced;
       },
       play: (n) => sfx[n] && sfx[n](),
+      // what the speaker button should show: is anything actually audible?
+      audible: () => !muted && !blocked,
+      set onState(fn) { onState = fn; },
       toggle() {
+        // a click on the speaker while the browser was blocking sound means "turn it on":
+        // that click has just started the music, so don't mute it again
+        if (gestureBlocked && !muted) return muted;
         muted = !muted;
         if (music) music.muted = muted || silenced;
         if (muted) hush();
@@ -551,8 +568,17 @@
   $("end-name").addEventListener("keydown", (e) => {
     if (e.key === "Enter") $("btn-save-score").click();
   });
-  $("btn-mute").addEventListener("click", (e) => {
-    e.currentTarget.textContent = Sound.toggle() ? "🔇" : "🔊";
+  const muteBtn = $("btn-mute");
+  const showSound = () => {
+    const on = Sound.audible();
+    muteBtn.textContent = on ? "🔊" : "🔇";
+    muteBtn.setAttribute("aria-label", on ? "Mute sound" : "Turn sound on");
+  };
+  Sound.onState = showSound;
+  showSound();
+  muteBtn.addEventListener("click", () => {
+    Sound.toggle();
+    showSound();
   });
 
   // ── Reduce motion: no screen shake or blinking (defaults to the system setting) ─
