@@ -535,7 +535,7 @@
       ["Headwind delays", m.headwind],
       ["Warming contrails", m.contrail],
       ["Night contrails (×2)", m.contrailNight],
-      ["Contrails under cirrus (½)", m.contrailCirrus],
+      ["Contrails under cirrus", m.contrailCirrus],
       ["Low-altitude fuel burn", m.lowAlt],
       ["Turbulence", m.turbulence],
       ["Stalls", m.stall],

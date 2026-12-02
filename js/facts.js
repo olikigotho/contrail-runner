@@ -6,7 +6,7 @@
 window.FACTS = {
   // Shuffled and shown in the info bar, each for long enough to read while flying (see facts in config.js)
   rotating: [
-    "Contrails form when hot, humid engine exhaust mixes with very cold air, usually above about 26,000 ft.",
+    "Contrails form when hot, humid engine exhaust mixes with very cold air, usually above about 26,000 ft, though the exact height varies with temperature.",
     "Most contrails vanish within seconds. They only last and spread when the air is so humid that ice keeps growing: scientists call these ice-supersaturated regions, or ISSRs.",
     "Persistent contrails can spread into thin cirrus clouds that trap heat.",
     "Contrail cirrus may cause more warming today than all the CO₂ aviation has ever emitted, though the uncertainty is large (Lee et al., 2021).",
@@ -29,9 +29,9 @@ window.FACTS = {
   // players work those out by flying. Any key the game sends that isn't listed here is simply skipped.)
   events: {
     issr: { label: "HIGH HUMIDITY AHEAD!", text: "That icy band is a high humidity region (an ice-supersaturated region, or ISSR). Contrails made there linger and trap heat. Climb or dive to dodge it!" },
-    issrShaded: { label: "HUMID AIR UNDER CIRRUS", text: "Wispy cirrus above this humid air already traps some heat, so a contrail here warms only about half as much. Still worth dodging if it's easy!" },
+    issrShaded: { label: "HUMID AIR UNDER CIRRUS", text: "Wispy cirrus above this humid air already traps some heat, so a contrail here adds less warming. Still worth dodging if it's easy!" },
     firstContrail: { label: "WARMING CONTRAIL!", text: "Your contrail is spreading and trapping heat. It will sink and linger until it drifts out of the humid air." },
-    shadedContrail: { label: "CONTRAIL UNDER CIRRUS", text: "A persistent contrail, but with cirrus above it warms only half as much. Some contrails matter far more than others!" },
+    shadedContrail: { label: "CONTRAIL UNDER CIRRUS", text: "A persistent contrail, but with cirrus above it, it adds less warming. Some contrails matter far more than others!" },
     rocket: { label: "ROCKET LAUNCH!", text: "Rockets launch the satellites researchers use to observe contrails from space and check that avoidance really worked. Airspace closes for launches, so give it room!" },
     trafficContrail: { label: "THEIR CONTRAIL TOO", text: "Other planes make contrails as well. Contrail avoidance works best when lots of flights take part." },
     balloon: { label: "DATA RECEIVED!", text: "Better humidity measurements make forecasts of humid air, and contrail avoidance, possible. The high humidity regions ahead are now revealed!" },
@@ -42,17 +42,17 @@ window.FACTS = {
 
   // End screens
   endings: {
-    win: { title: "YOU MADE IT! 🛬", text: "Great flying! Every high humidity region you dodged meant less warming from contrails." },
+    win: { title: "YOU MADE IT! 🛬", text: "Great flying! Dodging high humidity regions meant less warming from contrails." },
     storm: { title: "FLEW INTO A STORM ⛈️", text: "Thunderstorms are always avoided, even if that means making a contrail. Safety comes first." },
     traffic: { title: "TRAFFIC! ✈️", text: "Changing altitude to avoid contrails needs clearance from air traffic control, so planes stay safely apart." },
     contrails: { title: "TOO MANY CONTRAILS 🌡️", text: "Your persistent contrails trapped too much heat. Small altitude changes around high humidity regions could have prevented most of them." },
     comfort: { title: "PASSENGERS REVOLTED 🤢", text: "Turbulence forecasts help pilots find a smoother ride, and choose contrail-free altitudes that are smooth too." },
     fuel: { title: "OUT OF FUEL: CRASH LANDING ⛽", text: "Flying low and into headwinds burns fuel fast. Real contrail avoidance costs only a little extra, so keep altitude changes small and smart." },
-    rocket: { title: "CLOSED AIRSPACE! 🚀", text: "Airspace is closed around rocket launches. Those rockets carry the satellites that help scientists spot and verify contrails." },
+    rocket: { title: "CLOSED AIRSPACE! 🚀", text: "Airspace is closed around rocket launches. Some of those rockets carry the weather satellites that help scientists spot and verify contrails." },
     lowTraffic: { title: "TRAFFIC DOWN LOW! 🚁", text: "Helicopters and small planes fly low, where contrails rarely form. Airliners climb above them to cruise altitude." },
-    balloon: { title: "HIT A WEATHER BALLOON! 🎈", text: "Weather balloons rise straight up through the flight levels, measuring the humidity that reveals contrail-forming air. Fly close for their data, but give them room!" },
+    balloon: { title: "HIT A WEATHER BALLOON! 🎈", text: "Weather balloons rise up through the flight levels, drifting with the wind, measuring the humidity that reveals contrail-forming air. Fly close for their data, but give them room!" },
     ground: { title: "FLEW INTO THE GROUND ⛰️", text: "When the ground-proximity warning shouts PULL UP, climb! Dodging humid air takes a small altitude change at cruise, never a dive to the ground." },
-    birds: { title: "BIRD STRIKE! 🐦", text: "Birds fly low, far below the cold air where contrails form. Climb to cruise altitude to stay clear." },
+    birds: { title: "BIRD STRIKE! 🐦", text: "Most birds fly low, far below the cold air where contrails form. Climb to cruise altitude to stay clear." },
   },
 
   // What passengers shout in turbulence (uppercase, letters/numbers/!?.,' only: it's a pixel font)

@@ -293,7 +293,7 @@
     headwind: (n) => `−${n} HEADWIND ⏪`,
     contrail: (n) => `−${n} WARMING CONTRAIL 🌡️`,
     contrailNight: (n) => `−${n} NIGHT CONTRAIL (2×${Math.round(n / 2)}) ☾`,
-    contrailCirrus: (n) => `−${n} CONTRAIL UNDER CIRRUS (½)`,
+    contrailCirrus: (n) => `−${n} CONTRAIL UNDER CIRRUS`,
     lowAlt: (n) => `−${n} LOW ALTITUDE ⛽`,
     turbulence: (n) => `−${n} TURBULENCE 🤢`,
     stall: (n) => `−${n} STALL!`,
