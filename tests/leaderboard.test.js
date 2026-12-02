@@ -84,3 +84,24 @@ test("everyone gets the same flight on the same day", () => {
   assert.deepEqual(seq(a), seq(b));
   assert.notDeepEqual(seq(LB.seededRandom(LB.daySeed("2026-10-28"))), seq(c));
 });
+
+test("each flight is counted once with a lasting anonymous player ID (shared board only)", async () => {
+  const calls = [];
+  const fetchFn = async (url, opts = {}) => (calls.push({ url, opts }), { ok: true, json: async () => [] });
+  const storage = memoryStorage();
+  const config = { provider: "supabase", supabaseUrl: "https://x.supabase.co", supabaseAnonKey: "k" };
+  await LB.create({ config, storage, fetchFn }).recordPlay("2026-12-02");
+  await LB.create({ config, storage, fetchFn }).recordPlay("2026-12-02"); // same browser, later visit
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].url, "https://x.supabase.co/rest/v1/plays");
+  const [a, b] = calls.map((c) => JSON.parse(c.opts.body));
+  assert.equal(a.day, "2026-12-02");
+  assert.match(a.player, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.equal(b.player, a.player, "the same browser keeps its ID");
+
+  const failing = LB.create({ config, storage, fetchFn: async () => { throw new Error("offline"); } });
+  await failing.recordPlay(); // never throws
+  const local = [];
+  await LB.create({ storage, fetchFn: async (u) => local.push(u) }).recordPlay();
+  assert.equal(local.length, 0, "the local board doesn't count plays");
+});

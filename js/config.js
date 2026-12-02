@@ -82,6 +82,7 @@ window.CONFIG = {
     supabaseUrl: "https://azaqpxtbpstmmfomixcs.supabase.co",
     supabaseAnonKey: "sb_publishable_BQ3QOW5SreWfrdbSmv4iQw_-4VWgf8i", // the publishable key (sb_publishable_…) or legacy anon key (eyJ…)
     table: "scores",
+    playsTable: "plays", // counts flights and players (no personal data), see supabase-setup.sql
     size: 10,
   },
 

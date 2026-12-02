@@ -489,6 +489,7 @@
     tallyTimers.forEach(clearTimeout);
     clearPops();
     Sim.begin(S);
+    LB.recordPlay();
     handle(S.events.splice(0));
     showScreen(null);
   }

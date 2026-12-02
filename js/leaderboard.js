@@ -3,6 +3,7 @@
 // "supabase" provider: one board shared by everyone (needs a free Supabase project; see README).
 (function (root) {
   const NAME_KEY = "contrailRunnerName";
+  const PLAYER_KEY = "contrailRunnerPlayer"; // an anonymous random ID, so plays can be counted per person
   const BOARD_KEY = "contrailRunnerBoard:";
 
   // Each day (UTC) has its own board and its own flight.
@@ -27,6 +28,15 @@
       if (!best.has(k) || e.score > best.get(k).score) best.set(k, e);
     }
     return [...best.values()].sort((a, b) => b.score - a.score || a.at - b.at).slice(0, size);
+  }
+
+  // A random version-4 UUID: identifies a browser, not a person
+  function randomId() {
+    if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 3) | 8).toString(16);
+    });
   }
 
   // Same seed for everyone on the same day, so the daily flight (and board) is fair.
@@ -86,6 +96,14 @@
         const rows = await res.json();
         return rank(rows.map((r) => ({ name: r.name, score: r.score, at: Date.parse(r.created_at) || 0 })), size);
       },
+      // One row per flight started: the day and the anonymous player ID (see supabase-setup.sql)
+      async recordPlay(day, player) {
+        await fetchFn(`${url}/rest/v1/${config.playsTable || "plays"}`, {
+          method: "POST",
+          headers: { ...headers, Prefer: "return=minimal" },
+          body: JSON.stringify({ day, player }),
+        });
+      },
       async submit(e) {
         const res = await fetchFn(`${url}/rest/v1/${config.table || "scores"}`, {
           method: "POST",
@@ -108,6 +126,18 @@
         return c;
       },
       top: (day = today()) => provider.top(day),
+      // Count a flight (shared board only; never throws, so a failed count never stops the game)
+      async recordPlay(day = today()) {
+        if (!provider.recordPlay) return;
+        let id = safe(() => storage.getItem(PLAYER_KEY), null);
+        if (!/^[0-9a-f-]{36}$/.test(id || "")) {
+          id = randomId();
+          safe(() => storage.setItem(PLAYER_KEY, id));
+        }
+        try {
+          await provider.recordPlay(day, id);
+        } catch (e) {}
+      },
       async submit(name, score, day = today()) {
         const n = cleanName(name);
         if (!n) throw new Error("no name");
