@@ -112,6 +112,7 @@ npm run test:browser   # headless-Chrome smoke test with screenshots in tests/sc
 
 ## Credits
 
+- **Inspiration:** [Salmon Run](https://salmonrun.marypeltola.com/). Its fun-fact bar, countdown and finish-line style inspired this game's layout; the code and art here are original.
 - **Music:** "Level 1" from [*5 Chiptunes (Action)*](https://opengameart.org/content/5-chiptunes-action) by **Juhani Junkala** (SubspaceAudio), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). It's converted to `music/level1.m4a`, and the composer's note is in `music/LICENSE-juhani-junkala.txt`. CC0 doesn't require credit, but it's given on the results screen anyway. To change or turn off the music, edit `music` in `js/config.js`.
 - **Ground-proximity warning voice:** spoken by the player's own browser (text-to-speech), so there's no recording to license.
 - Everything else (code, pixel art, sound effects) was made for this game.
