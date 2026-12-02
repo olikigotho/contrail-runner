@@ -18,6 +18,11 @@
     const s = Math.min(innerWidth / W, innerHeight / H);
     canvas.style.width = W * s + "px";
     canvas.style.height = H * s + "px";
+    // the HUD sits exactly over the game picture; with lots of room above and below it
+    // (a phone held upright), the facts and meters move out into that space
+    const hudEl = $("hud"), top = (innerHeight - H * s) / 2;
+    Object.assign(hudEl.style, { left: (innerWidth - W * s) / 2 + "px", top: top + "px", width: W * s + "px", height: H * s + "px" });
+    document.body.classList.toggle("tall", top >= 140);
     ctx.imageSmoothingEnabled = false;
     Draw.setSize(W, H);
     S.W = W;

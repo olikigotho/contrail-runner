@@ -28,12 +28,24 @@ body {
   display: none !important;
 }
 
+/* The HUD covers exactly the game picture (js/game.js sizes it), so everything in it lines up
+   with the game on any screen shape */
+#hud {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
 /* ── Info bar ── */
+/* Bottom right: the plane always flies near the left edge, so the facts never cover it */
 #info-display {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  max-width: 32vw;
+  bottom: 48px;
+  right: 16px;
+  max-width: 36%;
   padding: 7px 10px;
   background: #ffffffe0;
   border: 4px solid #000000;
@@ -224,7 +236,7 @@ body {
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(60vw, 520px);
+  width: min(56%, 520px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -749,9 +761,15 @@ body.reduce-motion *::after {
   transition: none !important;
 }
 
+/* ── Phone held upright: the game is a strip across the middle, so the facts go in the
+   space above it and the meters in the space below ── */
+body.tall #info-display { top: auto; bottom: calc(100% + 12px); left: 8px; right: 8px; max-width: none; }
+body.tall #meters { top: calc(100% + 12px); left: 8px; right: 8px; width: auto; }
+body.tall #bonus-layer { top: 35%; }
+
 /* ── Small screens ── */
 @media (max-width: 800px), (max-height: 500px) {
-  #info-display { top: 8px; left: 8px; max-width: 40vw; padding: 5px 7px; border-width: 3px; }
+  #info-display { bottom: 30px; right: 8px; max-width: 46%; padding: 5px 7px; border-width: 3px; }
   .fun-fact-label { font-size: 0.72rem; margin-bottom: 4px; }
   #fun-fact { font-size: 0.72rem; line-height: 1.25; }
   #score-display { top: 12px; right: 10px; font-size: 44px; }
@@ -769,7 +787,7 @@ body.reduce-motion *::after {
   .best-value { font-size: 52px; }
   .bonus-pop { font-size: 26px; }
   .bonus-pop.penalty.night { font-size: 32px; }
-  #bonus-layer { top: 200px; }
+  #bonus-layer { top: 150px; }
   .end-grid { gap: 10px; }
   .tally table, .board { font-size: 11px; }
   .name-row-end input { width: 150px; font-size: 14px; padding: 4px 8px; }
