@@ -28,8 +28,8 @@ window.FACTS = {
   // Shown once, when something on screen links to contrail science. (Obstacles aren't introduced:
   // players work those out by flying. Any key the game sends that isn't listed here is simply skipped.)
   events: {
-    issr: { label: "HIGH HUMIDITY AHEAD!", text: "That icy band is a high humidity region (scientists say ice-supersaturated region, or ISSR): air so humid that ice keeps growing. A contrail made here would linger and trap heat. Climb or dive to dodge it!" },
-    issrShaded: { label: "HUMID AIR UNDER CIRRUS", text: "This high humidity region has wispy cirrus above it. That cloud already traps some heat, so a contrail here warms only about half as much. Still worth dodging if it's easy!" },
+    issr: { label: "HIGH HUMIDITY AHEAD!", text: "That icy band is a high humidity region (an ice-supersaturated region, or ISSR). Contrails made there linger and trap heat. Climb or dive to dodge it!" },
+    issrShaded: { label: "HUMID AIR UNDER CIRRUS", text: "Wispy cirrus above this humid air already traps some heat, so a contrail here warms only about half as much. Still worth dodging if it's easy!" },
     firstContrail: { label: "WARMING CONTRAIL!", text: "Your contrail is spreading and trapping heat. It will sink and linger until it drifts out of the humid air." },
     shadedContrail: { label: "CONTRAIL UNDER CIRRUS", text: "A persistent contrail, but with cirrus above it warms only half as much. Some contrails matter far more than others!" },
     rocket: { label: "ROCKET LAUNCH!", text: "Rockets launch the satellites researchers use to observe contrails from space and check that avoidance really worked. Airspace closes for launches, so give it room!" },

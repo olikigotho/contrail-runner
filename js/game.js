@@ -22,6 +22,7 @@
     // (a phone held upright), the facts and meters move out into that space
     const hudEl = $("hud"), top = (innerHeight - H * s) / 2;
     Object.assign(hudEl.style, { left: (innerWidth - W * s) / 2 + "px", top: top + "px", width: W * s + "px", height: H * s + "px" });
+    hudEl.style.setProperty("--stall-y", Sim.yOfFL(C.stallFL) * s + "px"); // on phones the facts strip sits over the stall zone
     document.body.classList.toggle("tall", top >= 140);
     ctx.imageSmoothingEnabled = false;
     Draw.setSize(W, H);
