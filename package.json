@@ -1,0 +1,11 @@
+{
+  "name": "contrail-runner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A pixel-art browser game about contrail avoidance",
+  "scripts": {
+    "test": "node --test --test-timeout=120000 tests/*.test.js",
+    "start": "python3 -m http.server 8000",
+    "test:browser": "node tests/browser.smoke.js"
+  }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Contrail Runner</title>
+    <meta name="description" content="Fly a pixel jet around ISSRs, storms and turbulence, and learn how contrail avoidance can cut aviation's climate impact." />
+    <!-- Link previews (social media, chat apps). Once the game is online, change og:image to the
+         full address, e.g. https://<you>.github.io/<repo>/og-image.png: some sites need that. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Contrail Runner" />
+    <meta property="og:description" content="A daily pixel-plane game: dodge the ice-supersaturated air that makes warming contrails, while dealing with storms, turbulence and traffic." />
+    <meta property="og:image" content="og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Sometype+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ── In-game HUD ── -->
+    <div id="hud" class="hidden">
+      <div id="info-display" class="fade">
+        <div class="fun-fact-label" id="fact-label">FUN FACT!</div>
+        <div id="fun-fact"></div>
+      </div>
+
+      <div id="score-display">0</div>
+
+      <div id="meters">
+        <div class="meter"><span class="m-label">🌡️ WARMING</span><div class="m-bar"><div id="m-warm" class="m-fill warm"></div></div></div>
+        <div class="meter"><span class="m-label">⛽ FUEL</span><div class="m-bar"><div id="m-fuel" class="m-fill fuel"></div></div></div>
+        <div class="meter"><span class="m-label">😊 COMFORT</span><div class="m-bar"><div id="m-comfort" class="m-fill comfort"></div></div></div>
+        <div id="fl-display">FL000</div>
+        <div id="tailwind-display" class="hidden">⏩ TAILWIND: SAVING TIME</div>
+        <div id="headwind-display" class="hidden">⏪ HEADWIND: LOSING TIME</div>
+      </div>
+
+      <div id="bonus-layer"></div>
+
+      <div id="progress">
+        <span>DEP</span>
+        <div id="progress-track"><div id="progress-fill"></div><div id="progress-plane">✈</div></div>
+        <span>ARR</span>
+      </div>
+    </div>
+
+    <div id="countdown-display"></div>
+
+    <!-- ── Start Screen ── -->
+    <div id="start-screen" class="screen">
+      <h1 class="logo">CONTRAIL<br /><span>RUNNER</span></h1>
+      <p class="tap-hint" id="tagline"></p>
+      <button class="btn btn-start" id="btn-start">Start</button>
+      <ul class="legend">
+        <li><b class="k-issr">ISSR</b> icy bands that make warming contrails: fly above or below</li>
+        <li><b class="k-weather">WEATHER</b> storms &amp; turbulence to avoid, jet streams to ride</li>
+        <li><b class="k-traffic">TRAFFIC</b> planes, helicopters, birds, balloons &amp; rockets: don't hit them</li>
+      </ul>
+      <p class="controls-hint">Tap, click or press SPACE to climb</p>
+      <p class="daily-hint">Daily Flight <b id="daily-date"></b>: everyone flies the same sky today</p>
+      <button class="btn-toggle" id="btn-motion" aria-pressed="false">Reduce motion: OFF</button>
+      <p class="rotate-hint">↻ Turn your phone sideways for the best view</p>
+    </div>
+
+    <!-- ── End Screen (win or lose) ── -->
+    <div id="end-screen" class="screen">
+      <div class="end-panel">
+        <div class="emoji-row win-only">🎉🏆🎉🏆🎉</div>
+        <div class="end-title" id="end-title"></div>
+        <div class="end-fact" id="end-fact"></div>
+        <ul class="end-stats" id="end-stats"></ul>
+        <div class="end-grid">
+          <div class="tally">
+            <div class="section-label">Points</div>
+            <table><tbody id="tally-body"></tbody></table>
+            <div class="total-row"><span class="score-label">Total</span><span class="best-value" id="final-score">0</span></div>
+          </div>
+          <div class="today">
+            <div class="section-label" id="board-title">Today's top pilots 🏆</div>
+            <ol class="board" id="end-board"></ol>
+            <label class="name-label" for="end-name">Your pilot name</label>
+            <div class="name-row-end" id="name-row-end">
+              <input id="end-name" maxlength="14" placeholder="Pilot name" autocomplete="nickname" spellcheck="false" />
+              <button class="btn btn-small" id="btn-save-score">Save score</button>
+            </div>
+            <p class="name-note" id="submit-note"></p>
+          </div>
+        </div>
+        <p class="credit">Music: “Level 1” by <a href="https://opengameart.org/content/5-chiptunes-action" target="_blank" rel="noopener">Juhani Junkala</a> (CC0)</p>
+      </div>
+      <div class="button-div">
+        <button class="btn btn-restart" id="btn-restart">Play Again</button>
+        <button class="btn btn-copy" id="btn-copy">Share Result</button>
+        <a class="btn btn-learn" id="btn-learn" href="#" target="_blank" rel="noopener">Learn More</a>
+      </div>
+    </div>
+
+
+    <button id="btn-mute" aria-label="Toggle sound">🔊</button>
+    <button id="btn-pause" class="hidden" aria-label="Pause">⏸</button>
+
+    <div id="pause-screen" role="dialog" aria-label="Paused">
+      <div class="pause-title">PAUSED</div>
+      <p>Tap, click or press SPACE to carry on</p>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/facts.js"></script>
+    <script src="js/sprites.js"></script>
+    <script src="js/hazards.js"></script>
+    <script src="js/sim.js"></script>
+    <script src="js/draw.js"></script>
+    <script src="js/leaderboard.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
