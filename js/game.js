@@ -104,39 +104,44 @@
       clearTimeout(speakTO);
       if (window.speechSynthesis) speechSynthesis.cancel();
     }
-    // Background music: one looping track during the flight
+    // Background music: one looping track from the moment the page opens. Browsers block
+    // sound until the first click, tap or key press, so if the first try fails it starts then.
     const music = C.music && C.music.src ? new Audio(C.music.src) : null;
     if (music) {
       music.loop = true;
       music.volume = C.music.volume;
       music.preload = "auto";
     }
-    let fadeIv = 0, silenced = false;
-    function startMusic() {
+    let fadeIv = 0, silenced = false, gamePaused = false;
+    function syncMusic() {
       if (!music) return;
-      clearInterval(fadeIv);
-      music.volume = C.music.volume;
-      music.currentTime = 0;
       music.muted = muted || silenced;
-      music.play().catch(() => {}); // blocked autoplay or unsupported format: just no music
+      if (gamePaused || document.hidden) music.pause();
+      else if (music.paused) music.play().catch(() => {}); // blocked autoplay or unsupported format: just no music
     }
-    function fadeMusic() {
+    function fadeMusicTo(vol) {
       if (!music) return;
       clearInterval(fadeIv);
+      const step = Math.sign(vol - music.volume) * (C.music.volume / 20);
+      if (!step) return;
       fadeIv = setInterval(() => {
-        music.volume = Math.max(0, music.volume - C.music.volume / 20);
-        if (music.volume <= 0) {
-          clearInterval(fadeIv);
-          music.pause();
-        }
+        music.volume = step > 0 ? Math.min(vol, music.volume + step) : Math.max(vol, music.volume + step);
+        if (music.volume === vol) clearInterval(fadeIv);
       }, 75);
     }
+    syncMusic();
+    for (const type of ["pointerdown", "keydown", "touchstart"]) addEventListener(type, syncMusic, { capture: true, passive: true });
+    document.addEventListener("visibilitychange", syncMusic);
     return {
       ensure,
       hush,
-      startMusic,
-      fadeMusic,
-      pauseMusic: (on) => music && !music.ended && (on ? music.pause() : music.volume > 0 && music.play().catch(() => {})),
+      // full volume for a flight, quieter behind the results screen
+      musicUp: () => fadeMusicTo(C.music.volume),
+      musicDown: () => fadeMusicTo(C.music.volume * 0.4),
+      pauseMusic(on) {
+        gamePaused = on;
+        syncMusic();
+      },
       // Silence the music while the ground-proximity warning is sounding, so the voice is clear
       silenceMusic(on) {
         silenced = on;
@@ -428,7 +433,7 @@
   function showEnd(reason) {
     stopFacts();
     Sound.hush();
-    Sound.fadeMusic();
+    Sound.musicDown();
     const e = F.endings[reason];
     const clean = Math.round(100 * (1 - S.stats.issrT / Math.max(1, S.stats.cruiseT)));
     $("end-title").textContent = e.title;
@@ -454,7 +459,7 @@
     S = Sim.newWorld(C, rnd, W);
     bubbles = [];
     Sound.hush();
-    Sound.startMusic();
+    Sound.musicUp();
     tallyTimers.forEach(clearTimeout);
     clearPops();
     Sim.begin(S);
@@ -525,7 +530,7 @@
     return [
       `✈️ ${C.title}: Daily Flight ${LB.today()}`,
       `🏆 ${S.finalScore.toLocaleString("en")} points · ${outcome}`,
-      `🧊 Dodged ${S.stats.issrsDodged} of ${S.stats.issrs} ISSRs · 🌡️ Warming ${Math.round(S.warming)}%`,
+      `🧊 Dodged ${S.stats.issrsDodged} of ${S.stats.issrs} high humidity regions · 🌡️ Warming ${Math.round(S.warming)}%`,
       `⛽ Fuel ${Math.max(0, Math.round(S.fuel))}% · 😊 Comfort ${Math.max(0, Math.round(S.comfort))}%`,
       url,
     ].join("\n");
@@ -633,7 +638,7 @@
     drawBubbles();
 
     if (S.revealT > 0 && (t * 3) % 1 < 0.75) {
-      const msg = "BALLOON DATA: ISSRS REVEALED";
+      const msg = "BALLOON DATA: HUMID REGIONS REVEALED";
       Draw.label(msg, (W - Draw.textWidth(msg)) / 2, H - 22, "#bfe9ff");
     }
     ctx.restore();
@@ -646,6 +651,7 @@
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     $("btn-pause").classList.toggle("hidden", !pausable());
+    $("briefing").classList.toggle("hidden", S.state !== "takeoff" || paused);
     if (paused && !pausable()) setPaused(false);
     if (S.gpws !== musicSilenced) Sound.silenceMusic((musicSilenced = S.gpws));
     if (!paused) {

@@ -174,7 +174,7 @@ window.Draw = (() => {
       if ((i + tick * 3 + h.seed) % 17 < 9) rect(sx + i, h.y + 2 + ((i * 13 + h.seed) % (h.h - 4)), 1, 1, "#ffffff");
     }
     ctx.globalAlpha = 1;
-    if (alpha > 0.3 && !h.pair) label(h.shaded ? "HALF-WARMING ISSR" : "ISSR", Math.max(sx + 3, 2), h.y - 7, "#dff4ff");
+    if (alpha > 0.3 && !h.pair) label(h.shaded ? "HIGH HUMIDITY: HALF WARMING" : "HIGH HUMIDITY REGION", Math.max(sx + 3, 2), h.y - 7, "#dff4ff");
   }
 
   // Wispy high cirrus: thin strands with hooked "mares' tail" ends. Contrails under it warm half as much.

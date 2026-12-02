@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
     <title>Contrail Runner</title>
-    <meta name="description" content="Fly a pixel jet around ISSRs, storms and turbulence, and learn how contrail avoidance can cut aviation's climate impact." />
+    <meta name="description" content="Fly a pixel jet around high humidity regions, storms and turbulence, and learn how contrail avoidance can cut aviation's climate impact." />
     <!-- Link previews (social media, chat apps). Some sites need full addresses here. -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Contrail Runner" />
@@ -49,6 +49,15 @@
     </div>
 
     <div id="countdown-display"></div>
+    <!-- Shown during the takeoff, before the player has control -->
+    <div id="briefing" class="hidden" aria-live="polite">
+      <div class="fun-fact-label">HOW TO FLY</div>
+      <ul>
+        <li><b>Tap, click or SPACE</b> to climb. Let go to sink.</li>
+        <li>Fly above or below the icy <b>high humidity regions</b>: contrails there warm the planet.</li>
+        <li>Avoid storms, turbulence and traffic. Stay in the green <b>cruise band</b> to save fuel.</li>
+      </ul>
+    </div>
 
     <!-- ── Start Screen ── -->
     <div id="start-screen" class="screen">
@@ -56,7 +65,7 @@
       <p class="tap-hint" id="tagline"></p>
       <button class="btn btn-start" id="btn-start">Start</button>
       <ul class="legend">
-        <li><b class="k-issr">ISSR</b> icy bands that make warming contrails: fly above or below</li>
+        <li><b class="k-issr">HIGH HUMIDITY</b> icy bands that make warming contrails: fly above or below</li>
         <li><b class="k-weather">WEATHER</b> storms &amp; turbulence to avoid, jet streams to ride</li>
         <li><b class="k-traffic">TRAFFIC</b> planes, helicopters, birds, balloons &amp; rockets: don't hit them</li>
       </ul>

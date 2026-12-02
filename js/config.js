@@ -5,7 +5,7 @@
 window.CONFIG = {
   // Text and links
   title: "Contrail Runner",
-  tagline: "Dodge the storms, skip the ISSRs, keep the sky clear!",
+  tagline: "Dodge the storms, skip the humid air, keep the sky clear!",
   learnMoreUrl: "https://olikigotho.github.io", // ← your research page / lab site / repo
   shareUrl: "https://contrailrunner.com", // the link in shared results; empty = the page's own URL
 

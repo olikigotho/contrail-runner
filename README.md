@@ -10,7 +10,7 @@ A short pixel-art browser game about **contrail avoidance**. You fly a jet from 
 
 | Thing | What it does | What it teaches |
 |---|---|---|
-| 🧊 **ISSR** (icy bands) | Leaves a persistent contrail of round puffs that slowly sink and spread, then dissipate when they drift out of the moving ISSR. Contrails **warm by default** (labelled "ISSR") and fill the 🌡️ warming meter. **Under wispy cirrus** ("HALF-WARMING ISSR") they warm half as much (`cirrusFactor`) | Some contrails matter far more than others |
+| 🧊 **ISSR** (icy bands) | Leaves a persistent contrail of round puffs that slowly sink and spread, then dissipate when they drift out of the moving ISSR. Contrails **warm by default** (labelled "HIGH HUMIDITY REGION") and fill the 🌡️ warming meter. **Under wispy cirrus** ("HIGH HUMIDITY: HALF WARMING") they warm half as much (`cirrusFactor`) | Some contrails matter far more than others |
 | 🧊🧊 **Stacked ISSRs** | Two layers with a gap to thread | ISSRs often come in layers |
 | ☁️ **Clouds at every level** | **Cirrus** (wispy, high) shades the ISSR below it, so its contrails warm half as much. **Stratus** decks drift at middle and low altitudes. **Cumulus** clouds hide severe turbulence | A contrail under existing cirrus adds less extra warming |
 | 🌙 **Night** | Warming counts double, and there's less traffic | Night contrails only warm |
