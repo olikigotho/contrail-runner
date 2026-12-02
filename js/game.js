@@ -11,19 +11,22 @@
   let S = Sim.newWorld(C, Math.random, W);
 
   // ── Sizing ──────────────────────────────────────────────
+  let sizedW = 0, sizedH = 0;
   function resize() {
+    sizedW = innerWidth;
+    sizedH = innerHeight;
     W = Math.round(Math.min(400, Math.max(256, (H * innerWidth) / innerHeight)));
     canvas.width = W;
     canvas.height = H;
     const s = Math.min(innerWidth / W, innerHeight / H);
     canvas.style.width = W * s + "px";
     canvas.style.height = H * s + "px";
-    // the HUD sits exactly over the game picture; with lots of room above and below it
-    // (a phone held upright), the facts and meters move out into that space
+    // the HUD sits exactly over the game picture; when the screen is held upright there's room
+    // above and below the game, so the facts and meters move out into that space
     const hudEl = $("hud"), top = (innerHeight - H * s) / 2;
     Object.assign(hudEl.style, { left: (innerWidth - W * s) / 2 + "px", top: top + "px", width: W * s + "px", height: H * s + "px" });
     hudEl.style.setProperty("--stall-y", Sim.yOfFL(C.stallFL) * s + "px"); // on phones the facts strip sits over the stall zone
-    document.body.classList.toggle("tall", top >= 140);
+    document.body.classList.toggle("tall", innerHeight > innerWidth * 1.2);
     ctx.imageSmoothingEnabled = false;
     Draw.setSize(W, H);
     S.W = W;
@@ -709,6 +712,8 @@
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    // phones can report the old size at the moment they rotate, so check every frame
+    if (innerWidth !== sizedW || innerHeight !== sizedH) resize();
     $("btn-pause").classList.toggle("hidden", !pausable());
     showBriefing();
     if (paused && !pausable()) setPaused(false);
